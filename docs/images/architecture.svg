@@ -1,58 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-labelledby="title desc">
-<title id="title">Route My Ticket architecture</title>
-<desc id="desc">React sends ticket JSON through the Vite development proxy to FastAPI. FastAPI validates input and calls one shared Laya CPU model within the same Python process. The result returns as JSON. Model weights are downloaded on first load and reused from a local cache.</desc>
-<rect width="1800" height="1120" fill="#F7F6F0"/>
-<text x="60" y="40" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#177964">ROUTE MY TICKET</text>
-<text x="60" y="90" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="43" font-weight="700" fill="#20352F">How one ticket becomes a team suggestion</text>
-<text x="60" y="153" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="400" fill="#617069">Local development architecture · React + FastAPI + Laya</text>
-<rect x="630" y="215" width="1130" height="545" rx="24" fill="#EDF1EA" stroke="#C6D2C4" stroke-width="2"/>
-<text x="660" y="235" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#177964">ONE PYTHON BACKEND PROCESS</text>
-<text x="60" y="260" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#177964">1  SUBMIT</text>
-<text x="690" y="280" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#177964">2  VALIDATE + CALL</text>
-<text x="1280" y="280" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#177964">3  SCORE</text>
-<rect x="60" y="320" width="470" height="290" rx="18" fill="#FFFEFA" stroke="#DCE1D8" stroke-width="2"/>
-<text x="88" y="347" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="#20352F">Browser + Vite</text>
-<text x="88" y="393" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#617069">React / TypeScript</text>
-<text x="88" y="438" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#20352F">Enter a ticket; show loading/errors</text>
-<text x="88" y="476" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#20352F">Render the returned result</text>
-<text x="88" y="542" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#177964">127.0.0.1:5173</text>
-<rect x="690" y="320" width="450" height="290" rx="18" fill="#FFFEFA" stroke="#DCE1D8" stroke-width="2"/>
-<text x="718" y="347" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="#20352F">Python API</text>
-<text x="718" y="393" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#617069">FastAPI / Uvicorn</text>
-<text x="718" y="438" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#20352F">Trim + validate the message</text>
-<text x="718" y="476" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#20352F">Own the fixed routing question</text>
-<text x="718" y="542" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#177964">127.0.0.1:8000</text>
-<rect x="1280" y="320" width="460" height="290" rx="18" fill="#FFFEFA" stroke="#DCE1D8" stroke-width="2"/>
-<text x="1308" y="347" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="#20352F">Laya model</text>
-<text x="1308" y="393" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#617069">Local CPU inference</text>
-<text x="1308" y="438" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#20352F">Billing / Technical / Sales</text>
-<text x="1308" y="476" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#20352F">Return a choice + probabilities</text>
-<text x="1308" y="542" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#177964">Load once; reuse per request</text>
-<polyline points="530,465 690,465" fill="none" stroke="#177964" stroke-width="4"/>
-<polygon points="690,465 675.0,473.0 675.0,457.0" fill="#177964"/>
-<text x="550" y="414" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#177964">HTTP</text>
-<polyline points="1140,465 1280,465" fill="none" stroke="#177964" stroke-width="4"/>
-<polygon points="1280,465 1265.0,473.0 1265.0,457.0" fill="#177964"/>
-<text x="1159" y="414" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#177964">Python</text>
-<polyline points="1510,610 1510,655 1030,655 1030,610" fill="none" stroke="#177964" stroke-width="4"/>
-<polygon points="1030,610 1038.0,625.0 1022.0,625.0" fill="#177964"/>
-<rect x="1090" y="633" width="380" height="40" rx="6" fill="#EDF1EA" stroke="#EDF1EA" stroke-width="2"/>
-<text x="1108" y="641" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#177964">choice + probabilities</text>
-<polyline points="800,610 800,710 295,710 295,610" fill="none" stroke="#177964" stroke-width="4"/>
-<polygon points="295,610 303.0,625.0 287.0,625.0" fill="#177964"/>
-<rect x="390" y="688" width="690" height="44" rx="6" fill="#EDF1EA" stroke="#EDF1EA" stroke-width="2"/>
-<text x="406" y="698" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#177964">JSON: team + probabilities + time + model identity</text>
-<rect x="60" y="780" width="1080" height="240" rx="18" fill="#FFFEFA" stroke="#DCE1D8" stroke-width="2"/>
-<text x="88" y="807" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#20352F">Follow the request</text>
-<text x="88" y="853" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20352F">POST /api/classify   { &quot;message&quot;: &quot;I was charged twice.&quot; }</text>
-<text x="88" y="897" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#617069">Vite forwards /api requests to the Python server on port 8000.</text>
-<text x="88" y="941" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#617069">The browser validates returned JSON before displaying the suggestion.</text>
-<rect x="1280" y="805" width="460" height="190" rx="18" fill="#FFFEFA" stroke="#DCE1D8" stroke-width="2"/>
-<text x="1308" y="831" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#20352F">Model weight cache</text>
-<text x="1308" y="876" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#177964">.cache/huggingface/</text>
-<text x="1308" y="925" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#617069">Download first; reuse locally.</text>
-<polyline points="1690,610 1690,805" fill="none" stroke="#617069" stroke-width="3" stroke-dasharray="10 8"/>
-<rect x="1480" y="740" width="260" height="47" rx="6" fill="#F7F6F0" stroke="#F7F6F0" stroke-width="2"/>
-<text x="1495" y="751" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#617069">load weights</text>
-<text x="60" y="1060" dominant-baseline="text-before-edge" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#617069">Development flow shown. Source: frontend/vite.config.ts, backend/app/main.py and backend/app/model.py.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="880" viewBox="0 0 1320 880" role="img" aria-labelledby="title desc">
+  <title id="title">Route My Ticket architecture</title>
+  <desc id="desc">React sends an optional screenshot through Vite to FastAPI. Pillow decodes it and local OCR readers extract text for the user to review. On submission, FastAPI joins the nonblank title, message and reviewed screenshot text and passes them to Laya. The browser displays the suggested team and probabilities. Typed tickets skip OCR.</desc>
+  <defs>
+    <style>
+      text { font-family: "DejaVu Sans", sans-serif; fill: #20352f; }
+      .title { font-size: 44px; font-weight: bold; }
+      .heading { font-size: 26px; font-weight: bold; }
+      .section { font-size: 18px; font-weight: bold; letter-spacing: 1px; }
+      .body { font-size: 21px; }
+      .muted { fill: #51655d; }
+      .route { font-family: "DejaVu Sans Mono", monospace; font-size: 19px; }
+      .ocr { fill: #236452; }
+      .routing { fill: #274f75; }
+    </style>
+    <marker id="greenArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#36785f"/>
+    </marker>
+    <marker id="blueArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#426d94"/>
+    </marker>
+  </defs>
+  <rect width="1320" height="880" fill="#fafaf6"/>
+  <text x="42" y="66" class="title">From support ticket to team suggestion</text>
+  <text x="44" y="108" class="body muted">Local development · Vite forwards both API requests to FastAPI on port 8000.</text>
+
+  <text x="64" y="187" class="heading">React ticket form</text>
+  <text x="660" y="185" text-anchor="middle" class="section muted">VITE PROXY</text>
+  <text x="868" y="187" class="heading">FastAPI backend</text>
+
+  <g aria-label="Optional screenshot reading">
+    <rect x="40" y="213" width="1240" height="277" rx="14" fill="#eaf3ec"/>
+    <text x="64" y="251" class="section ocr">OPTIONAL · READ A SCREENSHOT</text>
+    <text x="64" y="298" class="heading">Choose a screenshot</text>
+    <text x="64" y="332" class="body">One PNG or JPEG, up to 5 MiB.</text>
+    <text x="660" y="299" text-anchor="middle" class="route ocr">POST /api/screenshot-text</text>
+    <path d="M480 319 H837" fill="none" stroke="#36785f" stroke-width="3" marker-end="url(#greenArrow)"/>
+    <text x="660" y="350" text-anchor="middle" class="body muted">Raw image bytes</text>
+    <text x="868" y="298" class="heading">Decode in memory</text>
+    <text x="868" y="332" class="body">Pillow checks the format and size</text>
+    <text x="868" y="360" class="body">and produces grayscale pixels.</text>
+    <text x="868" y="413" class="heading">Read with local OCR</text>
+    <text x="868" y="447" class="body">Tesseract, then RapidOCR if installed.</text>
+    <text x="660" y="409" text-anchor="middle" class="body ocr">Text and reader comparison</text>
+    <path d="M837 430 H480" fill="none" stroke="#36785f" stroke-width="3" marker-end="url(#greenArrow)"/>
+    <text x="64" y="413" class="heading">Review the reading</text>
+    <text x="64" y="447" class="body">Compare it with the image and edit it.</text>
+  </g>
+
+  <g aria-label="Ticket classification">
+    <rect x="40" y="512" width="1240" height="282" rx="14" fill="#eaf1f6"/>
+    <text x="64" y="550" class="section routing">CLASSIFY A TICKET</text>
+    <text x="64" y="597" class="heading">Submit ticket text</text>
+    <text x="64" y="631" class="body">A title, description, or reviewed</text>
+    <text x="64" y="659" class="body">screenshot text is enough.</text>
+    <text x="660" y="598" text-anchor="middle" class="route routing">POST /api/classify</text>
+    <path d="M480 618 H837" fill="none" stroke="#426d94" stroke-width="3" marker-end="url(#blueArrow)"/>
+    <text x="660" y="649" text-anchor="middle" class="route muted">title, message, screenshot_text</text>
+    <text x="868" y="597" class="heading">Combine the text fields</text>
+    <text x="868" y="631" class="body">Trim and join the nonblank values.</text>
+    <text x="868" y="711" class="heading">Score with Laya on CPU</text>
+    <text x="868" y="745" class="body">One shared model scores Billing,</text>
+    <text x="868" y="773" class="body">Technical, and Sales.</text>
+    <text x="660" y="710" text-anchor="middle" class="body routing">Classification result (JSON)</text>
+    <path d="M837 731 H480" fill="none" stroke="#426d94" stroke-width="3" marker-end="url(#blueArrow)"/>
+    <text x="64" y="711" class="heading">Show the suggestion</text>
+    <text x="64" y="745" class="body">Validate the result and display the</text>
+    <text x="64" y="773" class="body">team, probabilities, and inference time.</text>
+  </g>
+  <text x="44" y="846" class="body muted">Laya loads once at startup. Its weights are cached in .cache/huggingface/ unless HF_HOME is set.</text>
 </svg>

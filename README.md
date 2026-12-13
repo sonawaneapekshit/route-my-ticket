@@ -58,13 +58,16 @@ A probability is a model estimate, not measured accuracy or a guarantee. The mod
 
 ## App architecture
 
-![Route My Ticket architecture: React sends ticket JSON through Vite to FastAPI; the backend validates input, calls a shared local Laya CPU model, and returns the selected team and probabilities. Model weights are reused from a local cache.](docs/images/architecture.png)
+![React sends an optional screenshot to FastAPI for local OCR and shows the extracted text for review. When the user submits the ticket, FastAPI sends the combined text to Laya and returns a team suggestion.](docs/images/architecture.png)
 
 [Open the PNG](docs/images/architecture.png) · [Open the scalable SVG](docs/images/architecture.svg)
 
-In local development, Vite serves the React frontend on port 5173 or the next available port and forwards `/api` requests to FastAPI on port 8000. FastAPI validates the message and calls Laya within the same Python process. The backend loads the model once at startup and reuses it for subsequent requests. The first model load downloads weights; later launches reuse the local cache (`HF_HOME` overrides the default cache location).
+In local development, Vite serves React on port 5173 or the next available port and forwards both requests to FastAPI on port 8000. A typed ticket goes straight to classification. Attaching a screenshot adds a separate OCR request before submission.
 
-The result returns as JSON with the selected team, all three probabilities, inference time, and model identity. The browser validates that response before rendering it.
+- **Screenshot reading** (`POST /api/screenshot-text`). React uploads the raw PNG or JPEG bytes. FastAPI enforces the 5 MiB limit, and Pillow checks the image format and 16-megapixel limit before decoding grayscale pixels in memory. The backend passes those pixels to Tesseract and, when installed, RapidOCR in local subprocesses. Either reader can supply the text. If both succeed, the API compares their words and includes the alternate reading when they differ. React shows the original image alongside the editable text. The backend discards the image after the request.
+- **Classification** (`POST /api/classify`). When the user chooses **Classify ticket**, React sends the populated `title`, `message`, and `screenshot_text` fields as JSON. FastAPI trims and joins the nonblank fields in that order and passes the text to Laya in the same Python process. React validates the returned team, all three probabilities, inference time, and model identity before displaying the suggestion.
+
+FastAPI loads Laya once at startup for CPU inference. The first load downloads the weights to `.cache/huggingface/` by default. Later launches reuse that cache, and `HF_HOME` can override its location.
 
 ## Slides and explanation
 
