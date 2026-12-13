@@ -1,0 +1,28 @@
+{
+  "name": "route-my-ticket-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test:form": "node tests/form.test.mjs",
+    "test:api": "node tests/api.test.mjs",
+    "test:e2e": "playwright test --project=ui",
+    "test:real": "playwright test --project=real"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@types/node": "22.20.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.1",
+    "esbuild": "0.27.4"
+  }
+}

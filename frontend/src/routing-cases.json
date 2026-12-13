@@ -1,0 +1,65 @@
+[
+  {
+    "message": "We cancelled last month, but another payment just came out of our account. Could you reverse it?",
+    "expected": "billing",
+    "title": "Charge after cancellation",
+    "mixed": false,
+    "reason": "The customer wants a payment reversed."
+  },
+  {
+    "message": "Our finance team needs a copy of the receipt for the November subscription.",
+    "expected": "billing",
+    "title": "Receipt for finance",
+    "mixed": false,
+    "reason": "Billing can supply the payment record."
+  },
+  {
+    "message": "Every time I attach a screenshot, the support form goes blank and loses my draft.",
+    "expected": "technical",
+    "title": "Attachment erases a draft",
+    "mixed": false,
+    "reason": "A reproducible form error causes data loss."
+  },
+  {
+    "message": "Nobody in our office can sign in today. The desktop app keeps looping back to the login screen.",
+    "expected": "technical",
+    "title": "Team sign-in loop",
+    "mixed": false,
+    "reason": "Several users are blocked from their accounts."
+  },
+  {
+    "message": "We're evaluating your product for twelve stores. Could someone arrange a demo for our managers?",
+    "expected": "sales",
+    "title": "Product demo for managers",
+    "mixed": false,
+    "reason": "A potential buyer wants a product walkthrough."
+  },
+  {
+    "message": "What would an annual contract for forty seats cost if we signed this quarter?",
+    "expected": "sales",
+    "title": "Annual contract quote",
+    "mixed": false,
+    "reason": "The buyer needs a price before signing."
+  },
+  {
+    "message": "The upgrade screen crashed yesterday. We already have the extra seats, but you charged us twice. Can you return the second payment?",
+    "expected": "billing",
+    "reason": "The seats are active. The outstanding request is a refund.",
+    "title": "Upgrade crash and duplicate charge",
+    "mixed": true
+  },
+  {
+    "message": "I need a receipt for expenses. Clicking Download receipt gives a 404 on every invoice. Could you fix the link?",
+    "expected": "technical",
+    "reason": "The customer asks for a repair to the download link.",
+    "title": "Broken receipt download",
+    "mixed": true
+  },
+  {
+    "message": "We keep hitting the upload limit on our current plan. Before we change anything, could you quote the next tier?",
+    "expected": "sales",
+    "reason": "The upload limit prompted a request for a quote.",
+    "title": "Upload limit and plan quote",
+    "mixed": true
+  }
+]
